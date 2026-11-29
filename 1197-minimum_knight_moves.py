@@ -37,6 +37,7 @@ Constraints:
 
 """
 
+# BFS
 # time: O((max(2*|x|,2*|y|))^2) due to horse able to move 2 units, then i need to cover all units that x or y is at.
 # space: O((max(|x|,|y|))^2) visited set storage
 
@@ -62,5 +63,49 @@ class Solution:
             moves += 1
         return -1
 
+# bi-direction BFS (optimized)
+# time: O((max(|x|,|y|))^2   # radius of now n/2 instead of n for each expansion
+# space: O((max(|x|,|y|))^2) visited set storage # now double of original
+
+class Solution:
+    def minKnightMoves(self, x: int, y: int) -> int:
+        if (x, y) == (0, 0):
+            return 0
+        queue_a, queue_b = deque(), deque()
+        dist_a , dist_b = {(0,0):0}, {(x,y):0}
+        queue_a.append((0,0))
+        queue_b.append((x,y))
+        directions = ((-2,-1),(-2,1),(2,-1),(2,1),(-1,2),(-1,-2),(1,-2),(1,2))
+
+        while queue_a and queue_b:
+            # Area A (source)
+            for _ in range(len(queue_a)):
+                cx, cy = queue_a.popleft()
+                for dx, dy in directions:
+                    nxt = (cx + dx, cy + dy)
+                    # touched b's area
+                    if nxt in dist_b:
+                        return dist_a[(cx,cy)] + 1 + dist_b[nxt]
+                    if nxt not in dist_a:
+                        dist_a[nxt] = dist_a[(cx,cy)] + 1
+                        queue_a.append(nxt)
+            # Area B (destination)
+            for _ in range(len(queue_b)):
+                cx, cy = queue_b.popleft()
+                for dx, dy in directions:
+                    nxt = (cx + dx, cy + dy)
+                    # touched a's area
+                    if nxt in dist_a:
+                        return dist_b[(cx,cy)] + 1 + dist_a[nxt]
+                    if nxt not in dist_b:
+                        dist_b[nxt] = dist_b[(cx,cy)] + 1
+                        queue_b.append(nxt)
+        return -1
+
+
             
+
+
+
+
 
