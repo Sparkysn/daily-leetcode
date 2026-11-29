@@ -101,8 +101,27 @@ class Solution:
                         dist_b[nxt] = dist_b[(cx,cy)] + 1
                         queue_b.append(nxt)
         return -1
+     
+# time: O((max(|x|, |y|))^2)
+# space: O((max(|x|, |y|))^2)
+# DFS with memoization
 
+class Solution:
+    def minKnightMoves(self, x: int, y: int) -> int:
+        @lru_cache(maxsize=None)
+        def dfs(x,y):
+            # base case: (0,0)
+            if x + y == 0:
+                return 0
+            # base case: (1,1), (0,2), (2,0)
+            elif x + y == 2:
+                return 2
+            else:
+                return min(dfs(abs(x-1),abs(y-2)), dfs(abs(x-2),abs(y-1))) + 1
+        return dfs(abs(x),abs(y))
+                
 
+            
             
 
 
