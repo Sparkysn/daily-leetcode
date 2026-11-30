@@ -94,4 +94,44 @@ class Solution:
                     result.append([r,c])
         return result
         
+
+# time: O(m*n)
+# space: O(m*n)
+# DFS
+
+class Solution:
+    def pacificAtlantic(self, heights: list[list[int]]) -> list[list[int]]:
+        nr, nc = len(heights), len(heights[0])
+        def dfs(starts):
+            seen = set()
+
+            def visit(r,c):
+                seen.add((r,c))
+                for r2,c2 in ((r+1,c),(r-1,c),(r,c+1),(r,c-1)):
+                    if 0 <= r2 < nr and 0 <= c2 < nc and (r2,c2) not in seen and heights[r2][c2] >= heights[r][c]:
+                        visit(r2,c2)
+            for r,c in starts:
+                if (r,c) not in seen:
+                    visit(r,c)
+            return seen
+        
+        pacific = []
+        atlantic = []
+        for c in range(nc):
+            pacific.append((0,c)) # top row
+            atlantic.append((nr-1,c)) # right row
+        for r in range(nr):
+            pacific.append((r,0)) # left column
+            atlantic.append((r,nc-1))  # right column
+
+        pacific_reach = dfs(pacific)
+        atlantic_reach = dfs(atlantic)
+
+        result = []
+        for r in range(nr):
+            for c in range(nc):
+                if (r,c) in pacific_reach and (r,c) in atlantic_reach:
+                    result.append([r,c])
+        return result
+        
         
