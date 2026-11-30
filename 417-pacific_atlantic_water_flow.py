@@ -79,7 +79,7 @@ class Solution:
         atlantic = []
         for c in range(nc):
             pacific.append((0,c)) # top row
-            atlantic.append((nr-1,c)) # right row
+            atlantic.append((nr-1,c)) # bottom row
         for r in range(nr):
             pacific.append((r,0)) # left column
             atlantic.append((r,nc-1))  # right column
