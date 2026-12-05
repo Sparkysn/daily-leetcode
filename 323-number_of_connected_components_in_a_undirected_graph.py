@@ -64,3 +64,44 @@ class Solution:
         
         return components
 
+# time: O(E) , go through all edges
+# space: O(V) , 2 arrays
+# union find
+
+
+class Solution:
+    def countComponents(self, n: int, edges: list[list[int]]) -> int:
+        representative = list(range(n))
+        size = [1] * n
+
+        def find(v: int) -> int:
+            # follow bosses up till we reach top boss
+            if v == representative[v]:
+                return v
+            # path compression
+            representative[v] = find(representative[v])
+            return representative[v]
+
+        def combine(v1: int, v2: int) -> int:
+            r1, r2 = find(v1), find(v2)
+            # same group already
+            if r1 == r2:
+                return 0
+            # attach smaller to bigger group
+            if size[r1] > size[r2]:
+                size[r1] += size[r2]
+                representative[r2] = r1
+            else:
+                size[r2] += size[r1]
+                representative[r1] = r2
+            # merge 2 groups into 1
+            return 1
+        # start with n groups
+        components = n
+        for a, b in edges:
+            # each successful merge removes a group
+            components -= combine(a,b)
+        
+        return components
+
+
