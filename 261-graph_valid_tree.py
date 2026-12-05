@@ -101,5 +101,26 @@ class Solution:
                 stack.append(nb)
         return len(parents) == n
             
-        
+# time: O(V)
+# space: O(V)
+# DFS optimised
+
+class Solution:
+    def validTree(self, n: int, edges: list[list[int]]) -> bool:
+        # see if cyclic
+        if len(edges) != n-1:
+            return False
+        adj = [[] for _ in range(n)]
+        for a,b in edges:
+            adj[a].append(b)
+            adj[b].append(a)
+        seen = {0}
+        stack = [0]
+        while stack:
+            node = stack.pop()
+            for nb in adj[node]:
+                if nb not in seen:
+                    seen.add(nb)
+                    stack.append(nb)
+        return len(seen) == n
         
