@@ -74,5 +74,32 @@ class Solution:
             components -= 1
         return components == 1
 
+
+# time: O(E+V)
+# space: O(E+V)
+# DFS
+
+class Solution:
+    def validTree(self, n: int, edges: list[list[int]]) -> bool:
+        adj = [[] for _ in range(n)]
+        for a,b in edges:
+            adj[a].append(b)
+            adj[b].append(a)
+        parents = {0: -1}
+        stack = [0]
+        while stack:
+            node = stack.pop()
+            for nb in adj[node]:
+                # same edge walked backwards
+                if nb == parents[node]:
+                    continue
+                # other DFS search visited the same node before, hence cyclic
+                if nb in parents:
+                    return False
+                # new edge
+                parents[nb] = node
+                stack.append(nb)
+        return len(parents) == n
             
+        
         
