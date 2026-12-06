@@ -71,7 +71,43 @@ class Solution:
                     queue.append(nxt)
         
         return taken == numCourses
-        
+
+# time: O(n+m)
+# space: O(n+m)
+# DFS
+
+from collections import deque
+
+class Solution:
+    def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
+        adj = [[] for _ in range(numCourses)]
+        for a,b in prerequisites:
+            adj[b].append(a)
+
+        # 0 = unvisited, 1 = on the current path, 2 = finished
+        state = [0] * numCourses
+
+        def has_cycle(c:int)->bool:
+            # cycle detected
+            if state[c] == 1:
+                return True
+            # fully explored
+            if state[c] == 2:
+                return False
+            # mark enter
+            state[c] = 1
+            for nxt in adj[c]:
+                if has_cycle(nxt):
+                    return True
+            # mark finish
+            state[c] = 2
+            return False
+
+        for c in range(numCourses):
+            if has_cycle(c):
+                return False
+        return True
+
 
 
 
