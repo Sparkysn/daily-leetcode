@@ -91,5 +91,57 @@ class Solution:
             return ""
         return "".join(output)
 
+# time: O(C)
+# space: O(1)
+# DFS
 
+class Solution:
+    def alienOrder(self, words: list[str]) -> str:
+        # step 1: create data structure
+        reverse_adj = {}
+
+        for word in words:
+            for c in word:
+                reverse_adj[c] = []
+        # step 2: populate areverse_adj
+        for i in range(len(words)-1):
+            first_word = words[i]
+            second_word = words[i+1]
+            shorter = min(len(first_word),len(second_word))
+
+            found_diff = False
+            for j in range(shorter):
+                c = first_word[j]
+                d = second_word[j]
+                if c != d:
+                    reverse_adj[d].append(c)
+                    found_diff = True
+                    break
+            # no diff letter, first word needs to be shorter or equal to second word
+            if not found_diff and len(first_word) > len(second_word):
+                return ""
+        
+        # step 3: dfs
+        # true means finished, false means on-going path, not found means haven't started for letter
+        seen = {}
+        output = []
+
+        # returns true if no cycle
+        def visit(node)->bool:
+            if node in seen:
+                # if false means cycle
+                return seen[node]
+            seen[node] = False
+            for next_node in reverse_adj[node]:
+                if not visit(next_node):
+                    return False
+            seen[node] = True
+            output.append(node)
+            return True
+        
+        for node in reverse_adj:
+            if not visit(node):
+                return ""
+        
+        return "".join(output)
         
