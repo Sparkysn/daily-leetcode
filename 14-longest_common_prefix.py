@@ -31,7 +31,7 @@ Constraints:
 strs[i] consists of only lowercase English letters if it is non-empty.
 """
 
-# time: O(n)
+# time: O(S), S = total char
 # space: O(1)
 # horizontal scanning
 
@@ -47,7 +47,7 @@ class Solution:
                     return ""
         return prefix
 
-# time: O(n)
+# time: O(S), best O(n*minLen), S = total char, n = total number of string
 # space: O(1)
 # vertical scanning
 
@@ -80,3 +80,32 @@ class Solution:
                 i += 1
             return a[:i]
         return lcp(0,len(strs)-1)
+
+# time: O(S*logm) , S = total chars, m is length of shortest string
+# space: O(1)
+# binary search
+
+class Solution:
+    def longestCommonPrefix(self, strs: list[str]) -> str:
+        if not strs:
+            return ""
+        lo = 0
+        hi = float("inf")
+        for s in strs:
+            hi = min(hi, len(s))
+        
+        def is_common(n):
+            p = strs[0][:n]
+            for s in strs:
+                if not s.startswith(p):
+                    return False
+            return True
+        
+        while lo <= hi:
+            mid = lo + (hi - lo) // 2
+            if is_common(mid):
+                lo = mid + 1
+            else:
+                hi = mid - 1
+        return strs[0][:hi]
+        
