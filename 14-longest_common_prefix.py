@@ -60,3 +60,23 @@ class Solution:
                 if i == len(s) or s[i] != c:
                     return strs[0][:i]
         return strs[0]
+
+# time: O(S), S = total chars
+# space: O(mlogn) , m = length of a string, n = number of string
+# divide and conquer
+
+class Solution:
+    def longestCommonPrefix(self, strs: list[str]) -> str:
+        if not strs:
+            return ""
+        def lcp(l,r):
+            if l == r:
+                return strs[l]
+            mid = l + (r - l) // 2
+            return common(lcp(l,mid),lcp(mid+1,r))
+        def common(a,b):
+            i = 0
+            while i < min(len(a),len(b)) and a[i] == b[i]:
+                i += 1
+            return a[:i]
+        return lcp(0,len(strs)-1)
