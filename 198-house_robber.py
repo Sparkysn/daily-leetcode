@@ -49,4 +49,16 @@ class Solution:
             return memo[i]
         return dfs(0)
 
+# time: O(n)
+# space: O(1)
+# bottom-up DP (tabulation)
+
+class Solution:
+    def rob(self, nums: list[int]) -> int:
+        nxt, nxt2 = 0, 0
+        for x in reversed(nums):
+            nxt, nxt2 = max(x+nxt2, nxt), nxt
+        return nxta
+     
+
 
