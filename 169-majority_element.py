@@ -73,4 +73,24 @@ class Solution:
         nums.sort()
         return nums[len(nums)//2]
 
+# time: O(n)
+# space: O(1)
+# bit manipulation
 
+class Solution:
+    def majorityElement(self, nums: list[int]) -> int:
+        half = len(nums) // 2
+        answer = 0
+
+        for position in range(32):
+            ones = 0
+            for num in nums:
+                bit = (num >> position) & 1    # keep most right bit 00..001 & shifted bits
+                if bit == 1:
+                    ones += 1
+            if ones > half:
+                if position == 31:  # last bit is negative number
+                    answer -= 2**31
+                else:
+                    answer += 2**position
+        return answer
