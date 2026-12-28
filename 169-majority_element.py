@@ -94,3 +94,21 @@ class Solution:
                 else:
                     answer += 2**position
         return answer
+
+# time: O(n)
+# space: O(1)
+# randomization
+
+class Solution:
+    def majorityElement(self, nums: list[int]) -> int:
+        half = len(nums) // 2
+
+        while True:
+            count = 0
+            candidate = random.choice(nums)
+            for x in nums:
+                if x == candidate:
+                    count += 1
+            
+            if count > half:
+                return candidate
