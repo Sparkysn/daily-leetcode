@@ -49,3 +49,17 @@ class Solution:
                     if count >= majority:
                         return num
         return -1
+
+# time: O(n)
+# space: O(n)
+# hashmap
+
+class Solution:
+    def majorityElement(self, nums: list[int]) -> int:
+        majority = (len(nums) // 2) + 1
+        hashmap = {}
+        for num in nums:
+            hashmap[num] = hashmap.get(num, 0) + 1
+            if hashmap[num] >= majority:
+                return num
+        return -1
