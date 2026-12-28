@@ -129,4 +129,31 @@ class Solution:
             else:
                 count -= 1
         return candidate
-                
+
+# time: O(nlogn) , logn levels, n merges
+# space: O(logn), recusion stack only one path from top of tree is active
+# divide and conquer
+
+class Solution:
+    def majorityElement(self, nums: list[int]) -> int:
+        def solve(lo, hi):
+            if lo == hi:
+                return nums[lo]
+            mid = lo + (hi - lo) // 2
+            left = solve(lo,mid)
+            right = solve(mid+1,hi)
+
+            if left == right:
+                return left
+            
+            left_count = 0
+            right_count = 0
+            for i in range(lo, hi + 1):
+                if nums[i] == left:
+                    left_count += 1
+                elif nums[i] == right:
+                    right_count += 1
+            if left_count > right_count:
+                return left
+            return right
+        return solve(0,len(nums)-1)
